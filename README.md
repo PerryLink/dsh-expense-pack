@@ -1,5 +1,9 @@
 # dsh-expense-pack
 
+[![npm version](https://img.shields.io/npm/v/dsh-expense-pack?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-expense-pack)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-expense-pack?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-expense-pack?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的离线差旅报销一键打包工作台：本地扫描数电票 PDF/OFD 与微信/支付宝/银行水单，按发票号强去重、智能核对水单、A4 二合一/四合一拼版并填充报销明细表。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-expense-pack'
 > 扫描 `D:\报销\2026-12` 下的全部发票和水单，帮我查重、匹配支付记录、标出可能被财务退单的风险项，并按 A4 二合一生成打印拼版和报销明细表。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-expense-pack`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -76,7 +85,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-expense-pack'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
