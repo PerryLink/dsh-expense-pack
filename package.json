@@ -1,6 +1,6 @@
 {
   "name": "dsh-expense-pack",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline Chinese PDF/OFD/XML e-invoice and payment-slip reimbursement packer with BigInt arithmetic, dedup, red-flag checks, and A4 print layout for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/plugin/index.js",
@@ -76,5 +76,13 @@
     "@types/node": "^24.0.0",
     "typescript": "7.0.2"
   },
-  "author": "PerryLink"
+  "author": "PerryLink",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-expense-pack.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-expense-pack#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-expense-pack/issues"
+  }
 }
