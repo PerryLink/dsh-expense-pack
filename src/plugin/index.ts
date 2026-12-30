@@ -8,8 +8,8 @@ export * from '../core/money.js'
 export * from '../core/engine.js'
 
 export async function apply(ctx: Context): Promise<void> {
-  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
-  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
 
   const host = ctx as unknown as {
     tools?: { register: (tool: unknown) => (() => void) | void }

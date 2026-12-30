@@ -12,10 +12,7 @@ function text(value: string): { type: 'text'; text: string }[] {
 }
 
 function assertNotAborted(fiberSignal?: AbortSignal, execSignal?: AbortSignal): void {
-  const signals = [fiberSignal, execSignal].filter((s): s is AbortSignal => Boolean(s))
-  if (signals.length === 0) return
-  const merged = signals.length === 1 ? signals[0] : AbortSignal.any(signals)
-  if (merged.aborted) throw new Error('Operation cancelled')
+  if (fiberSignal?.aborted || execSignal?.aborted) throw new Error('Operation cancelled')
 }
 
 export function createTools(fiberSignal?: AbortSignal) {
@@ -23,7 +20,7 @@ export function createTools(fiberSignal?: AbortSignal) {
     name: 'expense_scan_folder',
     isConcurrencySafe: () => true,
     description:
-      'Offline-only recursive scan of a local folder containing OFD/XML/PDF e-invoices and WeChat/Alipay/bank CSV payment slips. Uses Magic Bytes detection and isolates malformed files into warnings without aborting.',
+      'Offline-only recursive scan of a local folder containing OFD/XML/PDF e-invoices and WeChat/Alipay/bank CSV payment slips. Uses Magic Bytes detection and isolates malformed files into warnings…',
     parameters: {
       folder_path: { type: 'string', required: true, description: 'Local folder containing invoices and payment slips' },
     },
