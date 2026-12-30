@@ -1,6 +1,6 @@
 {
   "name": "dsh-expense-pack",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline Chinese PDF/OFD/XML e-invoice and payment-slip reimbursement packer with BigInt arithmetic, dedup, red-flag checks, and A4 print layout for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/plugin/index.js",
