@@ -1,98 +1,55 @@
+<div align="center">
+
 # dsh-expense-pack
 
-[简体中文](README.md) | English
+**Local Invoice Deduplication, Slip Matching & A4 Print Imposition Plugin for DSH 0.4.x**
 
-> End-to-end reimbursement packager for China e-invoices (PDF/OFD/XML), payment slips, A4 2-up print merging, and expense sheet autofill (`perrylink-expense-pack`).
+DSH 0.4.x · v0.1.2 · Plugin Local-Only · Zero-Config
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-only file parsing and PDF/CSV generation; zero invoice uploads
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-## Overview
+</div>
 
-`dsh-expense-pack` turns a messy folder of digital invoices (China full-digital e-invoices, VAT PDFs, OFD/XML files) and ride-hailing or meal payment slips into a clean, deduplicated reimbursement package ready for finance submission.
-
-## Quick Start
-
-Install the plugin in DeepSeek Harness:
-
-```bash
-dsh plugin add dsh-expense-pack
-```
-
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-expense-pack:
-    workspaceDir: ./expenses
-    defaultA4Layout: 2up
-```
-
-**First prompt to try**:
-
-> Scan my March business-trip folder, deduplicate invoices by invoice number, match them against payment slips, and generate an A4 2-up PDF plus an expense ledger CSV.
+`dsh-expense-pack` (Cordis ID: `perrylink-expense-pack`) streamlines local reimbursement prep 100% offline. It identifies PDF/OFD invoices and payment slips via Magic Bytes, deduplicates by SHA-256 and invoice code/number, matches slips in exact `BigInt` integer cents, and outputs A4 2-up/4-up imposition PDFs plus Excel-ready UTF-8 BOM sheets.
 
 ## Core Capabilities
 
-- **Multi-Format Invoice Scanning**: Parses PDF, OFD, XML, and image receipts in a target folder (`expense_scan_folder`).
-- **Strict Invoice Deduplication**: Detects duplicate reimbursement risks by invoice code/number, amount, and date (`expense_dedup_invoices`).
-- **Slip-to-Invoice Matching**: Matches WeChat/Alipay/bank payment slips against invoice totals with configurable date/amount tolerance (`expense_match_slips`).
-- **A4 Print Layout & Ledger Export**: Generates print-ready A4 2-up/4-up PDF bundles (`expense_merge_a4_pdf`) and fills company reimbursement templates (`expense_fill_sheet`).
-
-## How It Works
-
-1. `expense_scan_folder` indexes all invoices and payment slips in the source directory.
-2. `expense_dedup_invoices` flags exact and near-duplicate invoices before reimbursement.
-3. `expense_match_slips` pairs each invoice with its corresponding payment proof and highlights unmatched gaps.
-4. `expense_merge_a4_pdf` and `expense_fill_sheet` produce the final printable bundle and accounting table.
+- **Magic-Byte Scanning & Metadata Extraction**: Scans local reimbursement folders to identify PDF/OFD invoices and payment slips and extract metadata; image-only PDFs are flagged for local OCR via `dsh-ingest` first.
+- **Dual Deduplication & Risk Flagging**: Deduplicates by SHA-256 hash and invoice code/number while flagging red-ink credit notes and sequential-number anomalies.
+- **Integer-Cent Slip Matching**: Matches invoices against payment slips using exact `BigInt` integer cents and date windows, listing all unmatched items clearly.
+- **A4 Imposition & Excel-Ready Sheets**: Generates A4 2-up / 4-up merged print PDFs and UTF-8 BOM reimbursement detail sheets using atomic `.tmp → rename` writes without touching originals.
 
 ## Tools
 
-| Tool | Purpose | Side Effects |
+| Tool | Risk Level | Description |
 | --- | --- | --- |
-| `expense_scan_folder` | Scan a folder for PDF/OFD/XML invoices and payment slips, extracting structured fields | Read-only |
-| `expense_dedup_invoices` | Detect duplicate invoice numbers, hashes, or identical amount/date pairs | Read-only |
-| `expense_match_slips` | Match payment slips against invoices and report unmatched items | Read-only |
-| `expense_merge_a4_pdf` | Arrange verified invoices into a print-ready A4 2-up or 4-up PDF manifest/output | Writes output file |
-| `expense_fill_sheet` | Populate an expense reimbursement CSV/XLSX sheet with categorized totals | Writes output file |
+| `expense_scan_folder` | R0 (Local Read-Only) | Scans a local reimbursement folder via Magic Bytes to identify PDF/OFD invoices and payment slips and extract metadata. |
+| `expense_dedup_invoices` | R0 (Local Read-Only) | Deduplicates by SHA-256 and invoice code/number, flagging red-ink credit notes and sequential-number risks. |
+| `expense_match_slips` | R0 (Local Read-Only) | Matches invoices against payment slips using exact `BigInt` integer cents and date windows, listing unmatched items. |
+| `expense_merge_a4_pdf` | R1 (Local Write) | Generates A4 2-up / 4-up print imposition layouts and merged PDFs. |
+| `expense_fill_sheet` | R1 (Local Write) | Generates Excel-ready UTF-8 BOM reimbursement detail sheets. |
+
+## Installation
+
+Requirements: DSH `>=0.4.0-rc.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1` (zero native dependencies).
+
+```bash
+dsh plugin --profile <name> add dsh-expense-pack
+```
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `workspaceDir` | `string` | `./expenses` | Default directory for scanning and outputs |
-| `defaultA4Layout` | `'2up' \| '4up'` | `'2up'` | Default invoices-per-page layout for A4 merging |
-| `dateToleranceDays` | `number` | `3` | Maximum day gap when matching payment slips to invoices |
+This plugin is zero-config and works out of the box with no required settings or API keys in the DSH plugin panel. Folder paths, imposition layouts, and output targets are passed directly when invoking each tool.
 
-## Security & Privacy Boundaries
+## Security & Privacy
 
-- **Local-Only Financial Data**: Tax IDs, bank slips, and invoice PDFs never leave your machine.
-- **Non-Destructive Processing**: Original invoice files are never overwritten or deleted; all outputs are written to a dedicated output directory.
+- **Execution Isolation**: `Plugin Local-Only`. Runs 100% offline with zero file uploads and zero tax-bureau API calls; outputs use atomic `.tmp → rename` writes without modifying original invoices.
+- **End-to-End Data Boundary**: `Egress: Unknown (Host-Managed)`. Whether tool summaries returned to the conversation leave your machine depends on the model endpoint configured in your DSH host.
+- **Image-Only PDF Note**: Scanned image-only PDFs are automatically flagged so you can run local OCR via `dsh-ingest` before matching.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Does it handle both 20-digit China full-digital e-invoices (数电票) and legacy 12-digit VAT invoices?**
-Yes. The deduplication and parser rules normalize both formats and warn when an invoice lacks required tax fields.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs well with `dsh-einvoice` for deep tax verification and `dsh-bill-audit` for personal spending reconciliation.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Chinese Market Brief: [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- English Market Brief: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: see [LICENSE](LICENSE)

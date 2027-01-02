@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Offline Expense & E-Invoice Packer",
+    "description": "Offline Chinese PDF/OFD/XML e-invoice and payment-slip reimbursement packer with BigInt arithmetic, dedup, red-flag checks, A4 print imposition, and sheet generation.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

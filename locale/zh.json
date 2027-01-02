@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "离线差旅报销一键打包工作台",
+    "description": "离线扫描数电票 PDF/OFD 与微信/支付宝/银行水单，按发票号强去重、BigInt 精确匹配水单、预警财务退单雷区并生成 A4 拼版与报销明细表。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}
